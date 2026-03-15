@@ -1,15 +1,10 @@
-from agents import SearchAgent, CalculateAgent, WriteAgent, ReadAgent, ExecuteAgent, SummarizerAgentV1, SummarizerAgentV2, CalculatorAgent, TranslatorAgent, GeneralAgent
+from agents import SummarizerAgentV1, SummarizerAgentV2, CalculatorAgent, TranslatorAgent, GeneralAgent
 
 
 class AgentRegistry:
     def __init__(self):
         self.agents = {}
-        # Initialize with agents
-        self.register_agent(SearchAgent())
-        self.register_agent(CalculateAgent())
-        self.register_agent(WriteAgent())
-        self.register_agent(ReadAgent())
-        self.register_agent(ExecuteAgent())
+        # Initialize with a core set of agents
         self.register_agent(SummarizerAgentV1())
         self.register_agent(SummarizerAgentV2())
         self.register_agent(CalculatorAgent())

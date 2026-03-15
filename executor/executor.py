@@ -1,7 +1,7 @@
 from typing import Dict, Any, Callable
 from groq import Groq
 from configs.settings import MODEL_NAME, DEFAULT_TEMPERATURE, DEFAULT_MAX_TOKENS
-from colorama import init, Fore, Back, Style
+from colorama import init, Fore, Style
 
 
 class AgentExecutor:

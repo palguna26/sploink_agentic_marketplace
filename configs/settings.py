@@ -10,7 +10,8 @@ if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY environment variable is required")
 
 # Model Configuration
-MODEL_NAME = os.getenv("MODEL_NAME", "llama3-8b-8192")
+# Use the Groq mixtral model for all LLM calls
+MODEL_NAME = os.getenv("MODEL_NAME", "llama-3.3-70b-versatile")
 
 # Default Parameters
 DEFAULT_TEMPERATURE = float(os.getenv("DEFAULT_TEMPERATURE", "0.7"))
@@ -27,3 +28,6 @@ LOG_FILE = os.getenv("LOG_FILE", "app.log")
 # Other Constants
 SUPPORTED_LANGUAGES = ["en", "es", "fr", "de", "it", "pt", "ru", "ja", "ko", "zh"]
 DEFAULT_LANGUAGE = os.getenv("DEFAULT_LANGUAGE", "en")
+
+# Evolution Demo Configuration
+ENABLE_EVOLUTION_DEMO = os.getenv("ENABLE_EVOLUTION_DEMO", "false").lower() == "true"
