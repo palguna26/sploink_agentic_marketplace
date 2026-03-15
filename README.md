@@ -1,227 +1,276 @@
-# Agentic Marketplace
 
-A comprehensive AI assistant platform featuring a marketplace of specialized agents, intelligent routing, and seamless user interaction.
+# AI Agent Marketplace with Intent Router
+
+A modular prototype demonstrating how a system can route human intent to the correct AI agent using a dynamic agent marketplace with evolution capabilities.
 
 ## Overview
 
-Agentic Marketplace is an advanced AI system that provides a modular, extensible platform for AI agent interactions. It features specialized agents for various tasks, intelligent intent parsing, dynamic agent routing, and a user-friendly command-line interface.
-
-## Features
-
-### Core Components
-- **Agent Registry**: Centralized management of AI agents with capability-based organization
-- **Intent Parser**: Natural language understanding using Groq's advanced language models
-- **Intelligent Router**: Automatic agent selection based on user intent and agent capabilities
-- **Agent Executor**: Unified execution engine with structured result handling
-- **CLI Interface**: Interactive command-line interface with colored output and command support
-
-### Specialized Agents
-- **Summarizer Agents**: Basic and advanced text summarization with bullet points
-- **Calculator Agent**: Mathematical computation with precise numeric results
-- **Translator Agent**: Multi-language translation with automatic language detection
-- **General Agent**: Fallback agent for miscellaneous queries
-
-### Key Capabilities
-- Dynamic agent discovery and routing
-- Version-based agent prioritization
-- Structured result formatting with metadata
-- Environment-based configuration management
-- Extensible agent architecture with abstract base classes
+This system simulates an agent marketplace where:
+1. **User inputs** natural language requests
+2. **Intent Parser** converts requests to structured intent using Groq LLM
+3. **Router** matches intent to the best available agent
+4. **Agent Marketplace** maintains a registry of agents with different capabilities
+5. **Evolution Mode** demonstrates how adding better agents improves the system
 
 ## Architecture
 
 ```
-User Input → Intent Parser → Router → Agent Executor → Result
-                    ↓
-              Agent Registry
-                    ↓
-               Specialized Agents
+User Request
+    → Intent Parser (Groq LLM)
+    → Router (Matches intent → capability)
+    → Agent Marketplace (Registry of agents)
+    → Selected Agent (v1.0 or v2.0 based on mode)
+    → Execution Result
 ```
+
+## Features
+
+- **LLM-Powered Intent Parsing**: Uses Groq to understand user intent
+- **Modular Agent Architecture**: Easy to add new agents
+- **Two Operating Modes**:
+  - **Production Mode**: Uses stable agents (v1.0) - simulates real-world deployment
+  - **Evolution Mode**: Uses best available agents (v2.0) - demonstrates marketplace improvement
+- **Multiple Agent Types**:
+  - Summarization (v1.0 basic, v2.0 advanced with bullet points)
+  - Calculator
+  - Translator
+  - General Assistant
+
+## Prerequisites
+
+- Python 3.8+
+- Groq API key (get one at [console.groq.com](https://console.groq.com))
 
 ## Installation
 
-1. Clone the repository:
+1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd agentic-marketplace
+git clone <your-repo-url>
+cd groq-agent-marketplace
 ```
 
-2. Create a virtual environment:
+2. **Create virtual environment**
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. **Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Configure environment variables:
-```bash
-cp .env.example .env
-# Edit .env with your Groq API key
-```
-
-## Configuration
-
-Create a `.env` file in the project root with the following variables:
-
+4. **Set up environment variables**
+Create a `.env` file in the root directory:
 ```env
-# Required
-GROQ_API_KEY=your_groq_api_key_here
-
-# Optional - Model Configuration
-MODEL_NAME=llama3-8b-8192
-DEFAULT_TEMPERATURE=0.7
-DEFAULT_MAX_TOKENS=1000
-
-# Optional - Agent Configuration
-AGENT_TIMEOUT=30
-MAX_RETRIES=3
-
-# Optional - Logging
-LOG_LEVEL=INFO
-LOG_FILE=app.log
-
-# Optional - Evolution Demo
-ENABLE_EVOLUTION_DEMO=false
+GROQ_API_KEY=your-groq-api-key-here
 ```
 
 ## Usage
 
-### Running the Application
-
+1. **Start the application**
 ```bash
 python main.py
 ```
 
-### CLI Commands
-
-- `/agents` - List all available agents
-- `/help` - Show help and available commands
-- `/quit` - Exit the application
-- `/evolve` - Evolution demo (future feature)
-
-### Example Interaction
-
+2. **Available commands**
 ```
-Welcome to Agentic Marketplace
-============================================================
-You: Summarize this article about AI...
-
-INTENT ANALYSIS:
-  Action: summarize
-  Capability: summarize
-  Confidence: 0.95
-
-AGENT SELECTION:
-  Selected Agent: SummarizerAgentV2
-  Version: 1.0
-  Reasoning: Selected highest version agent from 2 matches
-
-RESULT:
-[AI summary with bullet points...]
-============================================================
+/agents  - List all available agents in the marketplace
+/evolve  - Toggle evolution mode (shows agent comparisons)
+/help    - Show help message
+/quit    - Exit the application
 ```
 
-## Development
+3. **Example interactions**
 
-### Adding New Agents
+**Production Mode (default):**
+```
+You: Summarize this text about artificial intelligence
 
-1. Create a new agent class inheriting from `BaseAgent`
-2. Implement the `execute()` method
-3. Add the agent to the registry in `main.py`
-4. Update the `__init__.py` imports
+System:
+- Uses SummarizerAgentV1 (stable version)
+- Returns basic summary
+```
+
+**Evolution Mode (after typing /evolve):**
+```
+You: Summarize this text about artificial intelligence
+
+System:
+- Shows both available summarizers
+- Selects SummarizerAgentV2 (better version)
+- Returns enhanced summary with bullet points
+- Demonstrates marketplace evolution
+```
+
+## Project Structure
+
+```
+groq-agent-marketplace/
+├── main.py                 # Main orchestrator
+├── config/
+│   └── settings.py         # Configuration
+├── registry/
+│   ├── __init__.py
+│   └── agent_registry.py   # Agent marketplace registry
+├── intent_parser/
+│   ├── __init__.py
+│   └── parser.py           # NL → structured intent
+├── router/
+│   ├── __init__.py
+│   └── router.py           # Intent → agent routing
+├── agents/
+│   ├── __init__.py
+│   ├── base.py             # Base agent class
+│   ├── summarizer.py       # Summarization agents (v1, v2)
+│   ├── calculator.py       # Calculator agent
+│   ├── translator.py       # Translator agent
+│   └── general.py          # General fallback agent
+├── executor/
+│   ├── __init__.py
+│   └── executor.py         # Agent execution
+├── cli/
+│   ├── __init__.py
+│   └── interface.py        # Command-line interface
+└── utils/
+    └── helpers.py          # Utility functions
+```
+
+## How It Works
+
+### 1. Intent Parsing
+- User input is sent to Groq LLM
+- LLM extracts: action, capability, confidence score
+- Falls back to rule-based parsing if LLM fails
+
+### 2. Routing Logic
+- Matches intent capability to agent capability
+- **Production Mode**: Selects stable version (v1.0)
+- **Evolution Mode**: Selects highest version (v2.0 if available)
+- Falls back to General Agent if no match found
+
+### 3. Agent Execution
+- Selected agent formats prompt using its template
+- Calls Groq LLM with appropriate context
+- Returns formatted result to user
+
+### 4. Evolution Demonstration
+- Multiple agents can have same capability
+- Higher versions represent "better" agents
+- Toggle `/evolve` to see automatic selection of improved agents
+- Demonstrates how marketplace can evolve over time
+
+## Example Session
+
+```
+==================================================
+        Welcome to Agentic Marketplace
+==================================================
+Available commands:
+  /agents  - List all available agents
+  /evolve  - Toggle evolution mode
+  /help    - Show this help message
+  /quit    - Exit the application
+
+You: /agents
+
+📋 Available Agents:
+  • SummarizerAgentV1 v1.0
+    Capability: summarization
+    Basic text summarization
+  
+  • SummarizerAgentV2 v2.0
+    Capability: summarization
+    Advanced summarization with key bullet points
+  
+  • CalculatorAgent v1.0
+    Capability: calculation
+    Performs mathematical calculations
+  
+  • TranslatorAgent v1.0
+    Capability: translation
+    Translates text to English
+  
+  • GeneralAgent v1.0
+    Capability: general
+    General assistant for any query
+
+[PRODUCTION MODE] You: Summarize this: AI is transforming healthcare
+
+📝 Intent: summarize (confidence: 0.95)
+🔍 Router: Selected SummarizerAgentV1 v1.0 (stable version)
+⚡ Result: [basic summary]
+
+You: /evolve
+✅ Evolution mode ENABLED
+
+[EVOLUTION MODE] You: Summarize this: AI is transforming healthcare
+
+📝 Intent: summarize (confidence: 0.95)
+🔍 Router: Found 2 agents, selected SummarizerAgentV2 v2.0 (best available)
+⚡ Result: [enhanced summary with bullet points]
+```
+
+## Adding New Agents
+
+1. Create a new agent class in `agents/` directory
+2. Inherit from `BaseAgent`
+3. Set name, capability, version, description
+4. Define prompt template
+5. Implement execute() method
+6. Register in `main.py` _register_agents() method
 
 Example:
 ```python
-from agents.base import BaseAgent
-
-class MyAgent(BaseAgent):
+class MyNewAgent(BaseAgent):
     def __init__(self):
         super().__init__(
             name="MyAgent",
-            capabilities=["my_capability"],
+            capability="my_capability",
             version="1.0",
-            description="My custom agent",
-            prompt_template="Process this: {input}"
+            description="Does something useful"
         )
-
-    def execute(self, input_text: str, client) -> str:
-        # Implementation here
-        pass
+        self.prompt_template = "Do this: {input}"
+    
+    def execute(self, input_text, client, **kwargs):
+        prompt = self.prompt_template.format(input=input_text)
+        response = client.chat.completions.create(...)
+        return response.choices[0].message.content
 ```
 
-### Project Structure
+## Configuration
 
-```
-agentic-marketplace/
-├── agents/              # Agent implementations
-│   ├── base.py         # Abstract base agent
-│   ├── summarizer.py   # Summarization agents
-│   ├── calculator.py   # Calculator agent
-│   └── ...
-├── configs/            # Configuration management
-├── executers/          # Execution engine
-├── intent_parser/      # Intent parsing
-├── registry/           # Agent registry
-├── routers/            # Agent routing
-├── utils/              # Helper utilities
-├── main.py             # Application entry point
-├── requirements.txt    # Dependencies
-└── README.md           # This file
-```
-
-## API Reference
-
-### Core Classes
-
-- `AgentRegistry`: Manages agent registration and lookup
-- `IntentParser`: Parses user intent from natural language
-- `Router`: Routes intents to appropriate agents
-- `AgentExecutor`: Executes agents with proper context
-- `CLI`: Command-line interface
-
-### Agent Base Class
-
-All agents inherit from `BaseAgent` with these properties:
-- `name`: Agent identifier
-- `capabilities`: List of supported capabilities
-- `version`: Version string for sorting
-- `description`: Human-readable description
-- `prompt_template`: Template for generating prompts
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+Edit `config/settings.py` to modify:
+- `MODEL_NAME`: Groq model to use (default: mixtral-8x7b-32768)
+- `MAX_TOKENS`: Maximum response length
+- `TEMPERATURE`: LLM temperature setting
 
 ## Troubleshooting
 
-### Common Issues
+**Issue**: "GROQ_API_KEY not found"
+**Solution**: Ensure `.env` file exists with valid API key
 
-- **API Key Error**: Ensure `GROQ_API_KEY` is set in `.env`
-- **Import Errors**: Run `pip install -r requirements.txt`
-- **Model Not Found**: Check available models in your Groq account
+**Issue**: Summarization always uses GeneralAgent
+**Solution**: Check that intent parser outputs capability="summarization" not "text understanding"
 
-### Getting Help
+**Issue**: Evolution mode not working
+**Solution**: Verify router receives evolution_mode flag and implements version-based selection
 
-- Check the logs in `app.log`
-- Verify your Groq API key is valid
-- Ensure stable internet connection for API calls
+## Dependencies
 
-## Future Enhancements
+- `groq`: Groq API client
+- `python-dotenv`: Environment variable management
+- `colorama`: Colored console output
 
-- Agent evolution and learning capabilities
-- Web-based interface
-- Plugin system for third-party agents
-- Multi-model support
-- Advanced routing algorithms
+## License
+
+MIT
+
+## Acknowledgments
+
+Built as a prototype to demonstrate:
+- Dynamic agent selection
+- Marketplace evolution concepts
+- LLM-powered intent parsing
+- Modular agent architecture
+```
